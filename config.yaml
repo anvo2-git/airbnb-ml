@@ -1,0 +1,60 @@
+# Airbnb ML Project Configuration
+
+city: "chicago"
+state: "il"
+country: "united-states"
+
+# City centroid (Chicago Loop)
+city_centre:
+  lat: 41.8781
+  lon: -87.6298
+
+# Inside Airbnb data URLs
+data_url: "https://data.insideairbnb.com/united-states/il/chicago/2025-06-17/data/listings.csv.gz"
+reviews_url: "https://data.insideairbnb.com/united-states/il/chicago/2025-06-17/data/reviews.csv.gz"
+
+# Paths
+paths:
+  raw: "data/raw"
+  processed: "data/processed"
+  models: "models"
+
+# Data split
+split:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+  seed: 42
+
+# Cross-validation
+cv_folds: 5
+
+# Price cap — listings above this are dropped as erroneous
+max_price: 5000
+
+# Short-term rental filter
+max_minimum_nights: 30
+
+# Investment grade threshold (top quartile)
+investment_grade_quantile: 0.75
+
+# Regression hyperparameters (Optuna-tuned)
+regression:
+  learning_rate: 0.058
+  max_depth: 9
+  n_estimators: 469
+  min_child_weight: 10
+  subsample: 0.79
+  colsample_bytree: 0.76
+  gamma: 0.009
+  reg_lambda: 4.4
+
+# Classification hyperparameters
+classification:
+  learning_rate: 0.1
+  max_depth: 7
+  n_estimators: 300
+
+# Clustering
+clustering:
+  n_clusters: 4

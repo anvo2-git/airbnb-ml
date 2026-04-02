@@ -1,0 +1,20 @@
+# Data
+data/raw/
+data/processed/
+
+# Models
+models/*.joblib
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
